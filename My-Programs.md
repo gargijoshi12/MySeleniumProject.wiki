@@ -1,16 +1,13 @@
-Welcome to the MySeleniumProject wiki!
-### <b>Programs</b>: (See  Time complexity and include all positive ,negative and edge case inputs)
+* Programs:
+**  (See  Time complexity and include all positive ,negative and edge case inputs)
+1. Anagram
+2. Longest Palindrome  Lkusmadamhj
+3. Group anagrams -[rat,nab,bat,tab,art,ban] ->[rat,art,bat,tab,nab,ban]
 
-*  Anagram
-
-* Longest Palindrome  Lkusmadamhj
-
-* Group anagrams -[rat,nab,bat,tab,art,ban] ->[rat,art,bat,tab,nab,ban] 
-
-`
-    public static void GroupAnagram(List<string> listana)
-    {
-         Dictionary<string, List<string>> dictionaryAna = new Dictionary<string, List<string>>() { };
+```c#
+public static void GroupAnagram(List<string> listana)
+{
+Dictionary<string, List<string>> dictionaryAna = new Dictionary<string, List<string>>() { };
             foreach (string val in listana)
             {
                 char[] characterArray = val.ToCharArray();
@@ -35,15 +32,15 @@ Welcome to the MySeleniumProject wiki!
                 }
                 Console.WriteLine();
             }
-    }`
-
-``
+    }
+```
 Map anagrams -[rat,nab,tar,bat,tab,art,ban,bun] ->[rat->tar,art,art->rat,tar,bat->tab,tab->bat,nab->ban,ban->nab,bun->{}] 
 
 * Consecutive substring repeative - aabbbccccdd ->cccc
 ` `
 * String compression -> aabcccaaa - a2b1c3a3
-` public static void StringCompress(string sampleString)
+```C#
+ public static void StringCompress(string sampleString)
         {
             char[] charArray = sampleString.ToCharArray();
             int i = 0;
@@ -65,9 +62,11 @@ Map anagrams -[rat,nab,tar,bat,tab,art,ban,bun] ->[rat->tar,art,art->rat,tar,bat
                 i = j;
 
             }
-        }`
+        }
+```
 * Toggle string - aBcDe -> AbCde
-`public static void ToggleCase(string sampleString)
+```C#
+public static void ToggleCase(string sampleString)
         {
             char[] str = sampleString.ToCharArray();
             for (int i = 0; i < str.Length; i++)
@@ -77,7 +76,8 @@ Map anagrams -[rat,nab,tar,bat,tab,art,ban,bun] ->[rat->tar,art,art->rat,tar,bat
                 else if (str[i] >= 'a' && str[i] <= 'z')
                     str[i] = (char)(str[i] + 'A' - 'a');
             }
-        }`
+        }
+```
 * Rotate array - left,right,based on index
 
 * Second largest of array
@@ -88,7 +88,8 @@ Map anagrams -[rat,nab,tar,bat,tab,art,ban,bun] ->[rat->tar,art,art->rat,tar,bat
 * Find duplicates -< abc,fdg,Abc:,mnb ->abc and Abc: are duplicates
 * cyclic linkedlist
 * reverse words in string 
-`static void Main(string[] args)
+```C#
+static void Main(string[] args)
     {
   string str = "apple coconut";
  var strArr =  str.Split(' ');
@@ -113,9 +114,11 @@ Console.WriteLine(  finalString);
           strArr[j]=temp;
         }
 return new string(strArr);
-    }`
+    }
+```
 * Sort 0s and 1s ->01100100->00000111
-`static void segregate0and1(int []arr, int n) 
+```C#
+static void segregate0and1(int []arr, int n) 
     {    
         // counts the no of zeros in arr 
         int count = 0;  
@@ -132,7 +135,8 @@ return new string(strArr);
         // loop fills remaining arr space with 1 
         for (int i = count; i < n; i++) 
             arr[i] = 1; 
-    } `
+    } 
+```
 * LRU
 
 
