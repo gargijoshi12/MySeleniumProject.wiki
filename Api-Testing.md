@@ -71,6 +71,7 @@ auto update
 maven lifecycle
 
 
+
 DB Query:
 Join,groupby aggregation,orderby
 sql queery 3rd max salary
