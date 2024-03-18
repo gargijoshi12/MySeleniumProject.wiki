@@ -1,22 +1,5 @@
+
 ### **Single Responsibility Principle**
--Every Class should have single responsibility
-
-### Open Closed Principle
--Class should be open for extension, closed for modification
-
-### Liskov Substitution Principle
-- subtypes must be substitutable for their base type without altering correctness of a program
-
-sprraow/penguin should be used wherever bird is expected
-
-### Interface segregation Principle
-Clients should not be forced to depend on the interface that they do not use
-
-### Dependancy inversion Principle : 
-High level module should not depend on low level module
- Both should depend on abstactions
-Abstractions should not depend upon Details
-
 This principle states that a class should have only one reason to change, meaning it should have only one responsibility.
 
 Example:
@@ -46,8 +29,8 @@ class EmailService {
         // Code to send email
     }
 }
-``
-Open/Closed Principle (OCP):
+```
+### Open/Closed Principle (OCP):
 This principle states that a class should be open for extension but closed for modification, meaning it should be possible to extend the behavior of a class without modifying its source code.
 
 Example:
@@ -83,7 +66,7 @@ class Circle : Shape {
     }
 }
 ```
-Liskov Substitution Principle (LSP):
+### Liskov Substitution Principle (LSP):
 This principle states that objects of a superclass should be replaceable with objects of its subclasses without affecting the correctness of the program.
 
 Example:
@@ -132,7 +115,7 @@ class Square : Shape {
     }
 }
 ```
-Interface Segregation Principle (ISP):
+### Interface Segregation Principle (ISP):
 This principle states that clients should not be forced to depend on methods they do not use.
 
 Example:
@@ -176,7 +159,7 @@ class LunchBreak : Eater {
     }
 }
 ```
-Dependency Inversion Principle (DIP):
+### Dependency Inversion Principle (DIP):
 This principle states that high-level modules should not depend on low-level modules. Both should depend on abstractions. Additionally, abstractions should not depend on details. Details should depend on abstractions.
 
 Example:
