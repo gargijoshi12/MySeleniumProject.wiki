@@ -148,13 +148,216 @@ REST API stands for Representational State Transfer API. It is a type of API (Ap
 
 
 ##Can handle most used authentication methods(Basic, bearer token, api_key) 
-## Work with cookies: add, remove  
+Basic Authentication: The client sends a username and password (encoded in Base64) in the Authorization header.
+Header format: Authorization: Basic <base64_encoded_username:password>
+
+Bearer Token: The client sends a security token in the Authorization header. The name "bearer" means that anyone in possession ("the bearer") of the token can access the protected resource.
+Header format: Authorization: Bearer <token>
+Example: This method is commonly used with [OAuth 2.0](https://oauth.net/2/) and JSON Web Tokens (JWT). Access tokens often have a limited lifespan and can be revoked.
+
+API Key: The API key is a unique, generated value assigned to a user or application. While it can be sent in a query string (not recommended for security), the better practice is to include it in the Authorization header or a custom header.
+Header format (standard practice): Authorization: Apikey <api_key>
+Header format (custom): X-API-Key: <api_key> (This depends on the API's specific documentation)
+Example: API keys are typically long-lived and used to identify the application making a request, not an individual user. They are often used for rate limiting and traffic monitoring. 
+
+OAuth is an open, token-based [authorization](https://www.descope.com/learn/post/authorization) framework that allows users to grant access to their private resources on one application to another application without giving away their identity details. For example, a Twitter user can authorize Medium to access their profile, read their Tweets, or post to their feed without having to give Medium their Twitter credentials.
+Yes, using your Google account to create or log in to a Canva account is a classic example of OAuth (specifically OAuth 2.0) combined with OpenID Connect (OIDC). 
+In 2026, this remains the primary method for "Social Login" or "Single Sign-On" (SSO) because it allows you to delegate your identity to a trusted provider. 
+How it Works (The OAuth Flow)
+When you click "Continue with Google" on [Canva](https://www.canva.com/), the following secure process occurs behind the scenes:
+Redirection: Canva redirects you to Google’s secure authorization server.
+Consent: Google asks if you want to share specific information (called "scopes") with Canva—typically your name, email address, and profile picture.
+The "Key" (Token): Once you click "Allow," Google sends a temporary authorization code back to Canva.
+Exchange: Canva’s servers exchange that code for an access token and an ID token.
+Access: Canva uses the access token to fetch your profile details from Google’s servers to create your account
+## Work with cookies: add, remove 
+A cookie is a small text file, also known as an HTTP or browser cookie, created by a web server and stored on a user's device by their web browser 
+Types:
+[Session Cookies]: Temporary, deleted after the browser is closed.
+[Persistent Cookies]: Remain on the device for a set period or until manually deleted.
+[First-Party Cookies]: Set by the website the user is visiting.
+[Third-Party Cookies]: Set by domains other than the one the user is currently visiting, often used for tracking and targeted advertising.
+```
+using OpenQA.Selenium;
+using OpenQA.Selenium.Chrome;
+// ... other usings
+
+// Initialize the WebDriver (example with Chrome)
+IWebDriver driver = new ChromeDriver();
+
+try
+{
+    driver.Navigate().GoToUrl("https://www.example.com");
+
+    // Create a new cookie object (you can also set other attributes like domain, path, expiry)
+    Cookie newCookie = new Cookie("cookieName", "cookieValue");
+
+    // Add the cookie to the current browser context
+    driver.Manage().Cookies.AddCookie(newCookie);
+    
+    Console.WriteLine("Cookie 'cookieName' added.");
+}
+finally
+{
+    // Clean up
+    // driver.Quit();
+}
+
+```
+1. Bypassing Login to Save Time
+Instead of filling out a login form for every test, you can perform the login once, capture the session cookie, and inject it into subsequent tests to skip directly to the dashboard. 
+2. Testing Regional Content (Currency/Language)
+Websites often use cookies to remember user preferences like currency or language. You can automate the verification of these settings without interacting with preference menus.
+
 ## Ability to serialize/deserialize requests and responses from/to business object models
+
 ## Theoretical knowledge about mocking (mock, fake, dummy, spy, stub)
+Mocking in C# API test automation involves replacing real dependencies (like database access or external API calls) with controlled, simulated objects to isolate the component being tested. The primary types of test doubles used are: 
+Dummy: A placeholder object passed around but never actually used or interacted with. It's often used to fill parameter lists.
+Fake: A simple implementation with limited functionality that "behaves" like the real dependency but without the complexity (e.g., an in-memory database).
+Stub: An object that provides canned answers to calls made during the test. It's used for state-based verification by checking the returned values.
+Spy: Similar to a stub, it also records information about how it was called (e.g., how many times a specific method was invoked, with what parameters). It's used for behavior-based verification.
+Mock: A "smart" spy/stub pre-programmed with expectations about how it will be used. It can verify these expectations automatically during verification steps (e.g., ensuring a specific method was called exactly once). 
+
+yet to unnderstand from video
 
 ## Ability to upload/download files
-## Able to create policies (by using Polly package is ok): retry policy, circuit brakers, setting timeouts
-## Ability to return fake response, creating stubs by using any mocking tool from related ones
-## Understanding what is contract testing, experience with contract testing (pet project would be ok)
+RestSharp simplifies file uploads by abstracting the multipart/form-data process, which is the standard way to upload files in an API request. 
 
+```
+var client = new RestClient("https://api.example.com/upload");
+var request = new RestRequest(Method.POST);
+
+// Add the file to the request
+request.AddFile("fileParameterName", "/path/to/your/local/file.txt"); 
+
+// Execute the request
+IRestResponse response = client.Execute(request);
+
+// Assert the response status code
+// Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+
+```
+Downloading files with RestSharp typically involves retrieving the response as a byte array (RawBytes) and then saving it to a local location. 
+
+```
+var client = new RestClient("https://api.example.com/download/file.pdf");
+var request = new RestRequest(Method.GET);
+
+// Execute the request
+IRestResponse response = client.Execute(request);
+
+if (response.IsSuccessful)
+{
+    // Get the file bytes from the response
+    byte[] fileBytes = response.RawBytes;
+
+    // Define the local path to save the file
+    string downloadPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "downloaded_file.pdf");
+
+    // Save the bytes to a file
+    File.WriteAllBytes(downloadPath, fileBytes);
+}
+
+```
+## Able to create policies (by using Polly package is ok): retry policy, circuit brakers, setting timeouts
+Yes, you can use the [Polly library for .NET](https://github.com/App-vNext/Polly) in C# to implement retry, circuit breaker, and
+1. Retry Policy
+A retry policy automatically retries an operation a specified number of times if it fails due to a transient issue
+```
+using Polly;
+using Polly.Extensions.Http;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+// Define a retry policy that handles transient HTTP errors (e.g., 5xx status codes)
+// and retries the operation 3 times with exponential backoff.
+var retryPolicy = HttpPolicyExtensions
+    .HandleTransientHttpError() // Handles network issues and 5xx status codes
+    .OrResult(msg => msg.StatusCode == System.Net.HttpStatusCode.NotFound) // Optionally handle specific status codes
+    .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt))); // Exponential backoff
+
+// Example usage in an API test method:
+await retryPolicy.ExecuteAsync(async () =>
+{
+    var client = new HttpClient();
+    // Your API call logic here
+    HttpResponseMessage response = await client.GetAsync("https://api.example.com/data");
+    response.EnsureSuccessStatusCode(); // Throws if not success status code, which Polly will catch
+});
+
+```
+2. Circuit Breaker Policy
+A circuit breaker policy monitors failures and, if a certain threshold is reached, "breaks the circuit" to prevent further requests for a set period. This stops an unreliable API from overwhelming your application (or test suite) with continuous failed attempts. 
+```
+using Polly;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+// Define a circuit breaker policy: break after 3 consecutive failures for 30 seconds.
+var circuitBreakerPolicy = Policy
+    .Handle<HttpRequestException>() // Handles network exceptions
+    .Or<Exception>() // Handles other relevant exceptions
+    .CircuitBreakerAsync(
+        
+        // Number of consecutive failures to break the circuit
+        handledEventsAllowedBeforeBreaking: 3, 
+        
+        // Duration the circuit stays broken
+        durationOfBreak: TimeSpan.FromSeconds(30), 
+        
+        // Optional: Action to take when the circuit breaks
+        onBreak: (exception, breakDelay) => {
+            Console.WriteLine($"Circuit breaking for {breakDelay.TotalSeconds} seconds due to {exception.Message}");
+        },
+        
+        // Optional: Action to take when the circuit resets
+        onReset: () => {
+            Console.WriteLine("Circuit reset.");
+        }
+    );
+
+// Example usage in an API test method:
+await circuitBreakerPolicy.ExecuteAsync(async () =>
+{
+    var client = new HttpClient();
+    // Your API call logic here
+    await client.GetAsync("https://api.example.com/unreliable-endpoint");
+});
+```
+3. Timeout Policy
+A timeout policy limits the duration of an operation and throws a TimeoutRejectedException if the operation exceeds the specified time. This prevents tests from hanging indefinitely due to slow responses. 
+```
+using Polly;
+using Polly.Timeout;
+using System.Net.Http;
+using System.Threading.Tasks;
+
+// Define a timeout policy that cancels the operation if it takes longer than 5 seconds.
+var timeoutPolicy = Policy
+    .TimeoutAsync(TimeSpan.FromSeconds(5), TimeoutStrategy.Pessimistic);
+
+// Example usage in an API test method:
+try
+{
+    await timeoutPolicy.ExecuteAsync(async () =>
+    {
+        var client = new HttpClient();
+        // Your potentially slow API call logic here
+        await client.GetAsync("https://api.example.com/slow-endpoint");
+    });
+}
+catch (TimeoutRejectedException ex)
+{
+    Console.WriteLine($"API call timed out: {ex.Message}");
+}
+```
+
+## Ability to return fake response, creating stubs by using any mocking tool from related ones
+
+
+## Understanding what is contract testing, experience with contract testing (pet project would be ok)
+1. What is Contract Testing?
+Contract testing validates the interaction points between two services without requiring a full integrated environment
+contract will happen between consumenr and service provider
 
