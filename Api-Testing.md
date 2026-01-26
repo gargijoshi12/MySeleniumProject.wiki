@@ -49,6 +49,8 @@ The PATCH Method
 The PATCH method is used to apply partial modifications to a resource.
 
 POST creates a resource. PUT replaces a resource. PATCH updates a resource.
+<img width="898" height="355" alt="image" src="https://github.com/user-attachments/assets/0069b58f-c0b1-4f35-b399-298a5b7184e2" />
+
 
 
 ```
@@ -137,7 +139,22 @@ public class Post
 ```
 create request and response classes
 
-        var request = new RestRequest($"/{bookId}", Method.PUT);
+var request = new RestRequest($"/{bookId}", Method.PUT);
 
+## Experience of working with at least two API's (REST, RESTful, SOAP, GraphQl) by using tools from related ones
+REST API stands for Representational State Transfer API. It is a type of API (Application Programming Interface) that allows communication between different systems over the internet. REST APIs work by sending requests and receiving responses, typically in JSON format, between the client and server.
+
+<img width="800" height="247" alt="image" src="https://github.com/user-attachments/assets/eef04edc-9b81-4c33-94a2-48e6ef139d1b" />
+
+
+##Can handle most used authentication methods(Basic, bearer token, api_key) 
+## Work with cookies: add, remove  
+## Ability to serialize/deserialize requests and responses from/to business object models
+## Theoretical knowledge about mocking (mock, fake, dummy, spy, stub)
+
+## Ability to upload/download files
+## Able to create policies (by using Polly package is ok): retry policy, circuit brakers, setting timeouts
+## Ability to return fake response, creating stubs by using any mocking tool from related ones
+## Understanding what is contract testing, experience with contract testing (pet project would be ok)
 
 
