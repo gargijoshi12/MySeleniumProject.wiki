@@ -18,6 +18,9 @@ Reporting: report portal
 Accessibility:@axe-core/watcher
 Secreats: Azure Key Vault
 Linting: ESLint9
+cI/Cd : github runners
+
+Key challenges
 
 ## High-level-architecture
 Layered design 
